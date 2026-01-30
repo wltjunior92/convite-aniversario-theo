@@ -13,7 +13,7 @@ export const RSVPFooter: React.FC<RSVPFooterProps> = ({ phoneNumber }) => {
   const declineUrl = `https://wa.me/${phoneNumber}?text=${declineMsg}`;
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-gray-100 p-4 pb-6 flex flex-col gap-3 max-w-lg mx-auto z-50">
+    <footer className="fixed bottom-0 left-0 right-0 bg-white/50 backdrop-blur-md p-4 pb-6 flex flex-col gap-3 max-w-lg mx-auto z-50">
       <div className="flex-1 flex gap-3">
         <a 
           href={confirmUrl}
