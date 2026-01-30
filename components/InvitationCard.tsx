@@ -1,89 +1,86 @@
 
 import React, { useState, useRef } from 'react';
 
-import theoText from '../assets/theo.jpg';
-import sevenYearsText from '../assets/7-anos.jpg';
-import cowboyImage from '../assets/cowboy.jpg';
-import cowboyVideo from '../assets/cowboy-loop.mp4';
+import bond from '../assets/bond.png';
+import cherry from '../assets/cherry.png';
+import bj1 from '../assets/bj1.png';
+import bj2 from '../assets/bj2.png';
+import bj3 from '../assets/bj3.png';
+import cherryGlass from '../assets/cherry-glass.png'
+
 
 export const InvitationCard: React.FC = () => {
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   return (
-    <div className="relative p-6 flex flex-col items-center overflow-hidden">
-      {/* Name and Age Header */}
-      <div className="w-full text-center space-y-2 mt-8 mb-4 min-h-80">
-        {/* Replace these placeholder images with the actual PNGs provided */}
-        <div className="flex justify-center mb-4 h-40">
-           <img src={theoText} alt="Theo" />
-        </div>
-        <div className="flex justify-center h-20">
-           <img src={sevenYearsText} alt="7 anos" />
-        </div>
-      </div>
+    <div className="relative p-6 flex flex-col min-h-screen items-center overflow-y-auto overflow-x-hidden">
+      <img className="absolute -left-[20px] top-0 w-48" src={bond} alt="Bond" />
+      <img className="absolute -right-[10px] -top-[70px] w-36 rotate-[35deg]" src={bj1} alt="BJ1" />
+      <img className="absolute right-[5px] top-[100px] w-28 -rotate-[0deg]" src={cherry} alt="Cherry" />
+      <img className="absolute -right-[10px] top-[50px] w-24 -rotate-[20deg]" src={bj2} alt="BJ2" />
 
-      {/* Main Visual: Video with Image Fallback */}
-      <div className="relative w-full aspect-square max-w-[400px] my-4 flex items-center justify-center">
-        <div className="absolute inset-0 watercolor-bg pointer-events-none z-10" />
-        
-        {/* Fallback Image: Visible while video hasn't loaded */}
-        {!isVideoLoaded && (
-          <img 
-            src={cowboyImage}
-            alt="Cowboy do Theo" 
-            className="w-full h-full object-contain rounded-2xl"
-          />
-        )}
+      <img className="absolute -left-[30px] top-[200px] w-44 -rotate-[0]" src={cherryGlass} alt="Cherry Glass" />
+      <img className="absolute -left-[0px] top-[265px] w-24 -rotate-[0]" src={cherry} alt="Cherry" />
+      
+      <img className="absolute -left-[20px] top-[550px] w-32 -rotate-[5]" src={bj3} alt="BJ3" />
 
-        <video
-          ref={videoRef}
-          src={cowboyVideo}
-          className={`w-full h-full object-contain transition-opacity duration-1000 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'}`}
-          autoPlay
-          loop
-          muted
-          playsInline
-          onLoadedData={() => setIsVideoLoaded(true)}
-        />
-      </div>
+      <img className="absolute right-[120px] top-[600px] w-36 -rotate-[0]" src={cherryGlass} alt="Cherry Glass" />
+      <img className="absolute right-[80px] top-[690px] w-20 rotate-[0]" src={bj2} alt="BJ2" />
+      <img className="absolute right-[150px] top-[650px] w-20 -rotate-[0]" src={cherry} alt="Cherry" />
+      <img className="absolute -right-[20px] top-[580px] w-32 rotate-[45deg]" src={bond} alt="Bond" />
 
       {/* Invitation Details */}
-      <div className="text-center space-y-6 mt-6 px-4">
-        <p className="text-[#a07a5f] uppercase tracking-widest text-sm font-medium">
-          esperamos você no
-        </p>
-        
-        <h3 className="text-4xl sm:text-5xl font-serif text-[#5d4037] font-bold">
-          Happy Park
-        </h3>
-
-        <div className="flex flex-col items-center justify-center space-y-2 py-4 border-y border-[#d3bcae]/30">
-          <div className="flex items-center space-x-3 text-[#795548] font-bold text-xl sm:text-2xl uppercase tracking-tighter">
-            <span>Sexta-feira</span>
-            <span className="text-[#d3bcae]">|</span>
-            <span>23/01</span>
-            <span className="text-[#d3bcae]">|</span>
-            <span>19:00</span>
-          </div>
+      <div className="absolute left-[100px] min-w-[80vw] top-[200px] text-left space-y-6 mt-6 px-4">
+        <div className="relative">
+          <h3 className="absolute top-[2px] left-[2px] text-4xl sm:text-5xl font-styled text-[#7e2d1f5d]">
+            HAPPY
+          </h3>
+          <h3 className="absolute top-[42px] left-[2px] text-4xl sm:text-5xl font-styled text-[#7e2d1f5d]">
+            BIRTHDAY
+          </h3>
+          <h3 className="text-4xl sm:text-5xl font-styled text-[#b91a14]">
+            HAPPY
+          </h3>
+          <h3 className="text-4xl sm:text-5xl font-styled text-[#b91a14]">
+            BIRTHDAY
+          </h3>
+          <h3 className="absolute right-[10px] -top-[30px] text-[8rem] sm:text-5xl font-cursive text-[#b91a14]">
+            30
+          </h3>
         </div>
-
-        <div className="space-y-3">
-          <p className="text-[#8d6e63] text-lg">Local da diversão:</p>
-          <p className="text-[#5d4037] font-medium text-base">Salão de festas - QND 32, lote 02 - Taguatinga Norte</p>
+        <div className="absolute -left-[5px] space-y-2">
+          <p className="text-[#d7332d] uppercase tracking-widest text-sm">
+            Alerta: estou fazendo 30 anos!
+          </p>
+          <p className="text-[#d7332d] uppercase tracking-widest text-xs">
+            E decidi comemorar do jeito certo:
+          </p>
+          <p className="text-[#d7332d] uppercase tracking-widest text-xs">
+            com gente boa, conversa boa e muita alegria.
+            Você está oficialmente convidado(a) para essa festa!
+          </p>
+          <p className="text-[#d7332d] uppercase tracking-widest text-xs">
+            Vem celebrar comigo esse momento especial!!
+          </p>
           
-          <button
-            onClick={() => {
-              const encodedAddress = encodeURIComponent('Salão de festas - QND 32, lote 02 - Taguatinga Norte');
-              window.open(`https://www.google.com/maps/search/${encodedAddress}`, '_blank');
-            }}
-            className="mt-4 inline-flex items-center gap-2 px-6 py-2 bg-[#d3bcae] hover:bg-[#c5a897] text-[#5d4037] font-semibold rounded-full transition-colors duration-200"
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5z"/>
-            </svg>
-            Ver no Mapa
-          </button>
+          <p className="text-[#d7332d] uppercase tracking-widest font-medium text-md pt-4">
+            sab - 07/02/2026 às 12:30
+          </p>
+          <p className="text-[#b5211c] uppercase tracking-widest text-xs">
+            Condomínio residencial all
+          </p>
+          <p className="text-[#b5211c] uppercase tracking-widest text-xs">
+            (Salão de festas BLOCO A)
+          </p>
+          <div className="relative">
+            <h3 className="absolute top-[2px] left-[2px] text-[#7e2d1f5d] font-cursive tracking-widest text-5xl pt-4">
+              Maria Morais
+            </h3>
+            <h3 className="absolute top-0 left-0 text-[#b5211c] font-cursive tracking-widest text-5xl pt-4">
+              Maria Morais
+            </h3>
+          </div>
         </div>
       </div>
     </div>
