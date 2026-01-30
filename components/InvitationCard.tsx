@@ -74,10 +74,10 @@ export const InvitationCard: React.FC = () => {
             (Salão de festas BLOCO A)
           </p>
           <div className="relative">
-            <h3 className="absolute top-[2px] left-[2px] text-[#7e2d1f5d] font-cursive tracking-widest text-5xl pt-4">
+            <h3 className="absolute top-[1px] left-[1px] text-[#7e2d1f5d] font-cursive font-medium tracking-widest text-5xl pt-4">
               Maria Morais
             </h3>
-            <h3 className="absolute top-0 left-0 text-[#b5211c] font-cursive tracking-widest text-5xl pt-4">
+            <h3 className="absolute top-0 left-0 text-[#b5211c] font-cursive font-medium tracking-widest text-5xl pt-4">
               Maria Morais
             </h3>
           </div>
